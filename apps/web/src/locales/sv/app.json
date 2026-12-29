@@ -1,1 +1,627 @@
-{}
+{
+	"problems": {
+		"atLine": "Rad {{line}}: {{text}}",
+		"emptySize": "tom",
+		"unresolved-alias": "Aliaset *{{alias}} saknar ett matchande ankare &{{alias}}",
+		"no-pages": "Konfigurationen kräver minst en sida",
+		"no-columns": "En sida kräver minst en kolumn",
+		"too-many-columns": "En sida får ha högst {{max}} kolumner",
+		"invalid-column-size": "Kolumnstorleken måste vara ”small” eller ”full”, inte {{size}}",
+		"full-column-count": "En sida kräver 1 eller 2 ”full”-kolumner, denna har {{count}}",
+		"nested-group": "En grupp kan inte innehålla en {{type}}",
+		"split-in-head": "Huvudwidgetar kan inte delas. Placera split-column i en kolumn i stället",
+		"column-needs-full": "En sida kräver minst en fullstor kolumn, så denna måste förbli fullstor.",
+		"column-too-many-full": "En sida får ha högst två fullstora kolumner. Gör en annan mindre först.",
+		"slug-reserved": "”{{slug}}” är reserverat av Glance. Välj en annan URL-sökväg.",
+		"slug-taken": "Sida {{page}} använder redan URL-sökvägen ”{{slug}}”. Glance skulle bara visa en av dem.",
+		"host-not-text": "Värden måste anges som text.",
+		"host-is-url": "Värden är adressen som Glance lyssnar på, ingen URL. Lämna tomt för att lyssna på alla adresser.",
+		"host-unclosed-bracket": "Värden innehåller [ utan avslutande ].",
+		"host-bad-ipv6": "Värden har hakparenteser men ingen giltig IPv6-adress inuti.",
+		"host-ipv6-needs-brackets": "Skriv en IPv6-adress inom hakparenteser, till exempel [{{host}}]. Glance lägger till porten efteråt.",
+		"host-invalid": "Värden måste vara en IP-adress eller ett värdnamn. Lämna tomt för att lyssna på alla adresser.",
+		"port-invalid": "Porten måste vara ett heltal från 1 till 65535.",
+		"base-url-invalid": "Bas-URL måste börja med / (till exempel /glance) eller vara en fullständig http(s)-URL.",
+		"listen-in-container": "Glance körs i en container. Detta är porten inuti containern. Dockers portmappning skickar fortfarande trafik till den gamla porten, så Glance går inte att nå. Ändra portmappningen i stället.",
+		"missing-option": "{{widget}} kräver ett värde för ”{{option}}”",
+		"missing-option-in-list": "{{widget}} kräver ett värde för ”{{option}}” i {{list}}, post {{item}}",
+		"unknown-option": "Okänt alternativ ”{{key}}”; Glance ignorerar det",
+		"unknown-option-suggestion": "Okänt alternativ ”{{key}}”. Menade du ”{{suggestion}}”?",
+		"glance-validation-off": "Glances validering är avstängd – ange GLANCE_BIN",
+		"glance-output": "Glance: {{output}}",
+		"glance-output-machine": "Glance: {{output}} (kan inte kontrolleras här)",
+		"glance-reads-file": "{{reference}} läser en fil där Glance körs. Den kan inte kontrolleras här",
+		"assets-unchecked": "Glances resursmapp kan inte kontrolleras här. Ange GLAZE_ASSETS_PATH så att Glaze kan kontrollera den.",
+		"assets-path-missing": "GLAZE_ASSETS_PATH finns inte inuti Glaze, så Glances resursmapp kan inte kontrolleras.",
+		"glance-unrunnable": "GLANCE_BIN kan inte köras. Glances validering hoppades över",
+		"glance-timeout": "Glances validering av konfigurationen tog för lång tid",
+		"glance-failed": "Glances validering kunde inte köras: {{reason}}",
+		"too-many-columns-slim": "En smal sida får ha högst {{max}} kolumner"
+	},
+	"editErrors": {
+		"invalid-path": "Platsen finns inte i konfigurationen.",
+		"not-found": "Den delen av konfigurationen har ändrats. Försök igen.",
+		"index-out-of-range": "Positionen finns inte längre. Försök igen.",
+		"unsupported-structure": "Den här delen av YAML-filen är skriven på ett sätt som redigeraren inte kan ändra. Använd kodvyn.",
+		"widget-is-alias": "Den här widgeten är ett alias (*name). Redigera den förankrade widgeten i stället.",
+		"option-not-found": "Alternativet är inte angivet här.",
+		"option-inherited": "Värdet kommer från en sammanslagningsnyckel (<<: *anchor). Om du ändrar det här ändras ankaret. Använd kodvyn.",
+		"option-is-alias": "Värdet är ett alias (*name). Om du ändrar det ändras det förankrade värdet. Använd kodvyn.",
+		"invalid-move": "En widget kan inte flyttas dit.",
+		"duplicate-key": "”{{key}}” är redan angivet här.",
+		"layout-violation": "Det skulle bryta mot en av Glances layoutregler.",
+		"invalid-result": "Ändringen skulle göra YAML ogiltig.",
+		"invalid-result-detail": "Ändringen skulle göra YAML ogiltig: {{detail}}",
+		"invalid-result-alias": "Ändringen skulle göra YAML ogiltig: alias *{{alias}} saknar ett matchande ankare &{{alias}}"
+	},
+	"dnd": {
+		"list": {
+			"head": "huvudwidgetar",
+			"column": "kolumn {{number}}",
+			"splitIn": "split-column i {{where}}",
+			"groupIn": "grupp i {{where}}"
+		},
+		"dropToAdd": "Släpp för att lägga till ”{{name}}”",
+		"dropToMove": "Släpp för att flytta ”{{name}}”",
+		"add": "lägg till ”{{name}}”",
+		"move": "flytta ”{{name}}”",
+		"sideBySide": "sida vid sida",
+		"instructions": "Tryck på blanksteg eller Enter för att lyfta en widget. Flytta den med piltangenterna, släpp med blanksteg eller Enter och avbryt med Escape.",
+		"announce": {
+			"nowhere": "inget släppområde",
+			"besideBefore": "{{list}}, sida vid sida, före widgeten på position {{position}}",
+			"besideAfter": "{{list}}, sida vid sida, efter widgeten på position {{position}}",
+			"position": "{{list}}, position {{position}}",
+			"widget": "widget",
+			"pickedUp": "Lyfte {{name}}.",
+			"willPlace": "{{name}} placeras i {{where}}.",
+			"dropped": "{{name}} släpptes i {{where}}.",
+			"droppedOutside": "{{name}} släpptes utanför ett släppområde.",
+			"cancelled": "Flytten av {{name}} avbröts."
+		}
+	},
+	"api": {
+		"unreachable": "Det går inte att nå Glaze-API:t. Körs servern?",
+		"unreachableKept": "Det går inte att nå Glaze-API:t. Dina ändringar finns kvar här.",
+		"aborted": "Avbruten",
+		"badResponse": "API:t skickade ett oväntat svar",
+		"status": "API:t svarade {{status}}",
+		"fileConflict": "{{name}} ändrades på disken sedan den lästes in. Läs in Glaze på nytt för att hämta den nya versionen.",
+		"fileError": "{{name}}: {{message}}",
+		"tooManyAttempts_one": "För många misslyckade försök. Försök igen om {{count}} minut.",
+		"tooManyAttempts_other": "För många misslyckade försök. Försök igen om {{count}} minuter.",
+		"unauthorized": "Logga in för att använda Glaze",
+		"rate-limited": "För många misslyckade inloggningar. Försök igen senare.",
+		"bad-request": "Glaze skickade en begäran som servern inte förstår. Läs in sidan på nytt och försök igen.",
+		"invalid-credentials": "Fel användarnamn eller lösenord.",
+		"conflict": "Filen ändrades på disken sedan den lästes in",
+		"invalid": "Glance kan inte använda denna konfiguration",
+		"unconfirmed": "Ändringen kräver bekräftelse",
+		"not-found": "Filen hittades inte",
+		"io-error": "Det gick inte att läsa eller skriva filen: {{reason}}",
+		"invalid-name": "Ogiltigt filnamn",
+		"not-referenced": "Konfigurationen använder inte filen",
+		"no-assets-path": "Konfigurationen saknar server.assets-path",
+		"outside-config-folder": "server.assets-path ligger utanför konfigurationsmappen. I Docker måste du även montera Glances resursmapp i Glaze och ange sökvägen i GLAZE_ASSETS_PATH (se README).",
+		"not-text": "Filen är inte UTF-8-text",
+		"too-large": "Filen är större än 1 MB",
+		"too-short": "Glance kräver ett lösenord på minst {{min}} tecken",
+		"too-long": "Ett lösenord får vara högst {{max}} byte långt (bcrypt ignorerar resten)",
+		"invalidYaml": "YAML innehåller fel"
+	},
+	"widget": {
+		"include": "Inkludera",
+		"unknownType": "Okänd"
+	},
+	"page": {
+		"newName": "Ny sida",
+		"newNameNumbered": "Ny sida {{number}}",
+		"untitled": "Namnlös sida"
+	},
+	"views": {
+		"design": "Design",
+		"code": "Kod",
+		"preview": "Förhandsvisning",
+		"settings": "Inställningar",
+		"label": "Visa",
+		"shortcut": "{{view}} (Ctrl+{{key}})"
+	},
+	"library": {
+		"groups": {
+			"basics": "Grundläggande",
+			"server": "Server",
+			"media": "Medier och nyheter",
+			"advanced": "Avancerat"
+		},
+		"panelName": "widgetbibliotek",
+		"label": "Widgetbibliotek",
+		"noMatch": "Inga widgetar matchar ”<query>{{query}}</query>”.",
+		"add": "Lägg till {{name}}",
+		"searchLabel": "Sök widgetar",
+		"searchPlaceholder": "Sök widgetar …"
+	},
+	"canvas": {
+		"columnEdge": {
+			"alreadyFullSmall": "Kolumn {{left}} är redan fullstor och kolumn {{right}} redan liten.",
+			"alreadySmallFull": "Kolumn {{left}} är redan liten och kolumn {{right}} redan fullstor.",
+			"plan": "Kolumn {{number}} → {{size}}",
+			"label": "Kolumnstorlekar vid kanten mellan kolumn {{left}} och {{right}}",
+			"title": "Dra eller använd piltangenterna för att växla kolumnerna mellan liten och fullstor"
+		},
+		"subtitle": {
+			"noType": "ingen typ",
+			"tabs_one": "{{type}} · {{count}} flik",
+			"tabs_other": "{{type}} · {{count}} flikar",
+			"widgets_one": "{{type}} · {{count}} widget",
+			"widgets_other": "{{type}} · {{count}} widgetar",
+			"alias": "{{type}} · alias"
+		},
+		"addWidget": {
+			"label": "Lägg till en widget i {{list}}",
+			"trigger": "Widget"
+		},
+		"noPages": "Konfigurationen har inga sidor ännu.",
+		"pageLabel": "Sida {{name}}",
+		"includedPage": "Sidan kommer från <file>{{file}}</file> och kan inte redigeras här.",
+		"codeError": {
+			"title": "YAML innehåller fel. Design visar den senaste giltiga versionen.",
+			"open": "Öppna kod",
+			"blocked": "YAML i kodvyn innehåller fel. Rätta dem där innan du redigerar här."
+		},
+		"column": {
+			"label": "{{column}}, {{size}}",
+			"noSize": "ingen storlek"
+		},
+		"columnSize": {
+			"label": "Storlek på {{column}}: {{size}}",
+			"remove": "Ta bort kolumn …",
+			"removeTitle": "Ta bort {{column}}?",
+			"removeConfirm": "Ta bort kolumn",
+			"removeBody_one": "Dess {{count}} widget tas också bort. Inget skrivs till disken förrän du publicerar.",
+			"removeBody_other": "Dess {{count}} widgetar tas också bort. Inget skrivs till disken förrän du publicerar."
+		},
+		"notChanged": "Oförändrat:",
+		"head": {
+			"label": "Huvudwidgetar",
+			"empty": "släpp en widget här för att visa den ovanför alla kolumner"
+		},
+		"split": {
+			"columns_one": "{{count}} kolumn · {{fraction}} vardera",
+			"columns_other": "{{count}} kolumner · {{fraction}} vardera",
+			"approximateTitle": "Glance placerar dessa widgetar som ett murverk där varje widget hamnar i den kortaste kolumnen. Glaze visar dem i läsordning, rad för rad.",
+			"approximate": "ungefärlig layout",
+			"sharedWidth": "Alla {{count}} widgetar i denna split-column får denna bredd (Glance ritar lika breda kolumner).",
+			"equalColumns": "Glance ritar lika breda kolumner, så resten av raden förblir tom.",
+			"widthOf": "Bredd på {{name}}",
+			"valueText_one": "{{fraction}} av split-column, {{count}} kolumn, delas av alla dess widgetar",
+			"valueText_other": "{{fraction}} av split-column, {{count}} kolumner, delas av alla dess widgetar",
+			"handleTitle": "Dra för att ändra storlek: ½, ⅓ eller ¼ (alla widgetar i denna split-column)",
+			"dissolved": "Bara en widget återstod i split-column, så den gjordes om till en vanlig widget."
+		},
+		"group": {
+			"tabsOf": "Flikar för {{name}}",
+			"fallbackName": "grupp",
+			"empty": "Inga flikar ännu. Släpp en widget här.",
+			"tabRole": "dragbar flik"
+		},
+		"pageSettings": "Sidinställningar",
+		"columnCount_one": "{{count}} kolumn",
+		"columnCount_other": "{{count}} kolumner",
+		"addColumn": "Lägg till kolumn",
+		"widget": {
+			"duplicateLabel": "Duplicera {{name}}",
+			"duplicate": "Duplicera",
+			"deleteLabel": "Ta bort {{name}}",
+			"delete": "Ta bort (Del)",
+			"move": "Flytta {{name}}"
+		}
+	},
+	"settings": {
+		"auth": {
+			"usernameTooShort_one": "Glance kräver ett användarnamn med minst {{count}} tecken.",
+			"usernameTooShort_other": "Glance kräver ett användarnamn med minst {{count}} tecken.",
+			"usernameTaken": "Det finns redan en användare ”{{name}}”.",
+			"usernameInCode": "Namn med punkter eller enbart siffror kan läggas till i kodvyn.",
+			"newKeySet": "En ny hemlig nyckel anges. När du publicerar loggas alla ut från Glance.",
+			"secretKey": "Hemlig nyckel",
+			"secretKeyIntro": "Signerar Glances inloggningssessioner. Glance behöver en nyckel så snart det finns användare. Om den ändras loggas alla ut.",
+			"keyNeeded": "Glance tillåter inte användare utan en hemlig nyckel. Skapa en nedan.",
+			"keySet": "Ange:",
+			"keyHint": "Eller {{env}} för att hålla nyckeln utanför glance.yml.",
+			"generate": "Skapa en ny nyckel",
+			"replaceTitle": "Ersätta den hemliga nyckeln?",
+			"replaceBody": "När du publicerar måste alla som är inloggade i Glance logga in igen.",
+			"users": "Användare",
+			"usersIntro": "Glance visar alla sidor för alla användare och har ingen åtkomststyrning per sida.",
+			"noUsers": "Inga användare: alla som når Glance ser instrumentpanelen.",
+			"keyGenerated": "Glance behöver en hemlig nyckel för användarna, så en skapades.",
+			"newNameFor": "Nytt namn för {{name}}",
+			"rename": "Byt namn",
+			"saveName": "Spara namn",
+			"remove": "Ta bort",
+			"hashFromEnv": "Lösenordshash från <hash>{{hash}}</hash>.",
+			"hashSet": "Lösenord angivet (bcrypt-hash <hash>{{hash}}</hash>).",
+			"plainPassword": "Lösenordet lagras i klartext. Ange det igen för att lagra en hash i stället.",
+			"noPassword": "Inget lösenord: Glance nekar användaren tills ett lösenord har angetts.",
+			"newPasswordFor": "Nytt lösenord för {{name}}",
+			"setPassword": "Ange lösenord",
+			"passwordPlaceholder_one": "Minst {{count}} tecken",
+			"passwordPlaceholder_other": "Minst {{count}} tecken",
+			"hashing": "Beräknar hash …",
+			"addUserTitle": "Lägg till en användare",
+			"userName": "Användarnamn",
+			"passwordFor": "Lösenord för {{name}}",
+			"passwordForNew": "Lösenord för den nya användaren",
+			"addUser": "Lägg till användare"
+		},
+		"server": {
+			"noGlanceUrl": "GLANCE_URL är inte angivet, så Glaze visar ingen direktförhandsvisning. Alternativen påverkar inte Glaze.",
+			"portDiffers": "Glaze öppnar Glance på {{url}}, men Glance skulle lyssna på port {{port}}. Uppdatera GLANCE_URL när du publicerar detta.",
+			"baseUrlMoves": "Med bas-URL {{base}} flyttas Glances sidor till den sökvägen. Även GLANCE_URL ({{url}}) kan behöva ändras."
+		},
+		"sectionsLabel": "Inställningsavsnitt",
+		"codeError": "YAML i kodvyn innehåller fel. Rätta dem där innan du ändrar inställningarna.",
+		"sections": {
+			"server": {
+				"name": "Server",
+				"text": "Där Glance lyssnar i sin egen container eller på sin egen dator. För att nå Glance via en annan adress eller port ändrar du Dockers portmappning eller omvända proxy."
+			},
+			"auth": {
+				"name": "Inloggning",
+				"text": "Glances egen inloggning: användare och hemlig nyckel."
+			},
+			"document": {
+				"name": "Dokumenthuvud",
+				"text": "Extra HTML i varje sidas <head>."
+			},
+			"branding": {
+				"name": "Profilering",
+				"text": "Logotyp, sidfot, favicon och appnamn."
+			},
+			"theme": {
+				"name": "Tema",
+				"text": "Färger, kontrast och temaförinställningar."
+			}
+		},
+		"document": {
+			"warning": "Skript här körs på varje sida i instrumentpanelen för alla som öppnar den. Lägg bara till kod du litar på.",
+			"label": "Extra <head>-HTML",
+			"hint": "Till exempel en <link> till ett typsnitt, en <meta>-tagg eller ett skript som Glazes knapp för sidredigering."
+		}
+	},
+	"common": {
+		"cancel": "Avbryt",
+		"dismiss": "Stäng",
+		"undo": "Ångra",
+		"close": "Stäng",
+		"tryAgain": "Försök igen",
+		"loading": "Läser in …"
+	},
+	"topBar": {
+		"authOff": "Autentisering avstängd (utveckling)",
+		"authOffTitle": "Glaze v{{version}}: GLAZE_AUTH=off, alla som når Glaze kan redigera konfigurationen. Endast för utveckling.",
+		"undo": "Ångra",
+		"comingSoon": "Kommer snart",
+		"unsaved": "Osparade ändringar"
+	},
+	"glanceDown": {
+		"title": "Glance kom inte tillbaka efter ändringen",
+		"body": "Fel lyssningsadress eller port kan hindra Glance från att starta eller få det att lyssna där Dockers portmappning inte når fram.",
+		"dropsEdits": "Om du ångrar försvinner även dina opublicerade ändringar.",
+		"undo": "Ångra senaste publiceringen",
+		"undoing": "Ångrar …",
+		"changedSince": "glance.yml ändrades sedan publiceringen, så den ångrades inte. Rätta det i kodvyn."
+	},
+	"pages": {
+		"nameLabel": "Sidnamn",
+		"thisPage": "den här sidan",
+		"actionsFor": "Åtgärder för sidan {{name}}",
+		"rename": "Byt namn",
+		"moveEarlier": "Flytta åt vänster",
+		"moveLater": "Flytta åt höger",
+		"deleteMenu": "Ta bort sida …",
+		"deleteTitle": "Ta bort ”<name>{{name}}</name>”?",
+		"delete": "Ta bort sida",
+		"deleteBody": "Sidan och alla dess kolumner och widgetar tas bort från konfigurationen. Inget skrivs till disken förrän du publicerar.",
+		"tabsLabel": "Sidor",
+		"includeNumber": "Inkludera {{number}}",
+		"pageNumber": "Sida {{number}}",
+		"add": "Sida",
+		"nameRequired": "En sida behöver ett namn."
+	},
+	"publish": {
+		"published": "Publicerad",
+		"buttonTitle": "Publicera (Ctrl+S)",
+		"publishing": "Publicerar …",
+		"nothingToPublish": "Inga ändringar att publicera",
+		"button": "Publicera",
+		"failed": "Publiceringen misslyckades",
+		"nothingWritten": "Inget skrevs. {{message}}",
+		"conflict": {
+			"title": "Filen ändrades på disken",
+			"reload": "Läs in på nytt",
+			"missing": "Filen saknas",
+			"overwrite": "Skriv över",
+			"body": "Någon har redigerat <file>glance.yml</file> sedan du öppnade den.",
+			"choice": "<strong>Läs in på nytt</strong> hämtar deras version och kastar dina opublicerade ändringar. <strong>Skriv över</strong> ersätter deras version med din."
+		},
+		"review": {
+			"title": "Publicera ändringar",
+			"checking": "Kontrollerar konfigurationen …",
+			"fixFirst": "Rätta felen först eller välj Publicera ändå",
+			"confirmFirst": "Bekräfta varningen först",
+			"anyway": "Publicera ändå",
+			"filesLabel": "Filer som ändras",
+			"nothing": "Inget har ändrats.",
+			"files_one": "{{count}} fil kommer att skrivas:",
+			"files_other": "{{count}} filer kommer att skrivas:",
+			"validation": "Validering",
+			"checkFailed": "Det gick inte att kontrollera konfigurationen: {{message}}. Servern kontrollerar den igen när du publicerar.",
+			"errors_one": "{{count}} fel",
+			"errors_other": "{{count}} fel",
+			"warnings_one": "{{count}} varning",
+			"warnings_other": "{{count}} varningar",
+			"ready": "klart att publicera.",
+			"yamlBroken": "YAML kan inte läsas och kan därför inte publiceras ens med Publicera ändå.",
+			"openCode": "Öppna kodvyn",
+			"understand": "Jag förstår att Glance kan bli onåbart. Publicera ändringen ändå."
+		}
+	},
+	"userMenu": {
+		"language": "Språk",
+		"signedInAs": "Inloggad som {{user}}",
+		"signedIn": "Inloggad som",
+		"logOut": "Logga ut",
+		"logOutTitle": "Logga ut med opublicerade ändringar?",
+		"logOutBody": "Dina ändringar har ännu inte publicerats. Om du loggar ut nu försvinner de."
+	},
+	"widths": {
+		"label_one": "{{fraction}} · {{count}} kolumn",
+		"label_other": "{{fraction}} · {{count}} kolumner"
+	},
+	"panel": {
+		"show": "Visa {{panel}}",
+		"hide": "Dölj {{panel}}",
+		"resize": "Ändra storlek på {{panel}}"
+	},
+	"resize": {
+		"title": "Dra för att ändra storlek · dubbelklicka för att återställa"
+	},
+	"code": {
+		"resizeSplit": "Ändra storlek på kod och förhandsvisning",
+		"editorLabel": "Källa för {{file}}",
+		"fixName": "Rätta: {{to}}",
+		"label": "Kod",
+		"cursor": "rad {{line}} · {{language}}",
+		"showPreview": "Visa förhandsvisning",
+		"yamlError": "YAML-fel:",
+		"assetsUnavailable": "Resursfiler kan inte redigeras här: {{reason}}",
+		"files": "Filer",
+		"unsavedFile": "(osparad)",
+		"problems": "Problem",
+		"checking": "Kontrollerar …",
+		"noProblems": "Inga problem hittades.",
+		"severity": {
+			"error": "fel:",
+			"warning": "varning:",
+			"info": "anmärkning:"
+		},
+		"line": "Rad {{line}}:",
+		"fixLabel": "Rätta: byt namn från {{from}} till {{to}}",
+		"fix": "Rätta",
+		"howToSetUp": "Så ställer du in det",
+		"validationUnavailable": "Validering är inte tillgänglig: {{message}}",
+		"notLoaded": "Inte inläst"
+	},
+	"inspector": {
+		"tabs": {
+			"settings": "Inställningar",
+			"style": "Stil",
+			"yaml": "YAML"
+		},
+		"label": "Granskare",
+		"panelName": "granskare",
+		"empty": "Välj en widget för att se dess inställningar eller klicka på sidans titel för sidinställningarna.",
+		"page": {
+			"widthHint": "Smala sidor har högst 2 kolumner. Standardsidor och breda sidor har högst 3.",
+			"included": "Sidan kommer från <file>{{file}}</file>. Redigera den filen i stället.",
+			"slugHint": "Glance använder /{{slug}} när detta är tomt.",
+			"writeSlug": "Skriv ”{{slug}}” i konfigurationen"
+		},
+		"yaml": {
+			"unavailable": "Widgetens YAML kan inte visas.",
+			"label": "Widgetens YAML",
+			"readOnly": "Endast läsning här.",
+			"edit": "Redigera i kodvyn"
+		}
+	},
+	"preview": {
+		"connect": {
+			"title": "Anslut direktförhandsvisningen",
+			"body": "Ange var webbläsaren når Glance genom att ställa in <code>GLANCE_URL</code> i exempelvis <code>.env</code>:",
+			"restart": "Starta sedan om Glaze-servern.",
+			"login": "Förhandsvisningen visar den publicerade konfigurationen. Om Glance har inloggning loggar du in en gång i förhandsvisningen."
+		},
+		"label": "Direktförhandsvisning",
+		"waiting": "Väntar på att Glance ska laddas om …",
+		"reloaded": "Glance omladdat · {{time}}",
+		"device": "Enhet",
+		"desktop": "Dator",
+		"phone": "Telefon (390 px)",
+		"reload": "Läs in förhandsvisningen på nytt",
+		"hide": "Dölj förhandsvisningen",
+		"frameTitle": "Glance-förhandsvisning: {{page}}",
+		"firstPage": "första sidan",
+		"lastPublished": "Förhandsvisningen visar den senast publicerade versionen.",
+		"unsavedNotIn": "Osparade ändringar syns inte ännu. Publicera för att se dem."
+	},
+	"app": {
+		"loadingConfig": "Läser in glance.yml …",
+		"openFailed": "Det gick inte att öppna konfigurationen",
+		"starting": "Startar Glaze …",
+		"unreachable": "Det går inte att nå Glaze"
+	},
+	"login": {
+		"title": "Logga in på Glaze",
+		"username": "Användarnamn",
+		"password": "Lösenord",
+		"busy": "Loggar in …",
+		"submit": "Logga in",
+		"again": "Logga in igen",
+		"sessionEnded": "Din session avslutades. Logga in igen för att fortsätta. Dina opublicerade ändringar finns kvar."
+	},
+	"forms": {
+		"inheritedTitle": "Kommer från en YAML-sammanslagningsnyckel (<<: *anchor)",
+		"inherited": "ärvd",
+		"override": "Åsidosätt",
+		"secretTip": "Tips: skriv {{env}} här för att hålla nyckeln utanför glance.yml.",
+		"hideValue": "Dölj {{label}}",
+		"showValue": "Visa {{label}}",
+		"hide": "Dölj",
+		"show": "Visa",
+		"default": "Standard",
+		"defaultIs": "Standard ({{value}})",
+		"valueIsDefault": "{{value}} (standard)",
+		"glanceDefault": "Glances standard",
+		"glanceDefaultValue": "Glances standard ({{value}})",
+		"glanceDefaultIs": "Glances standard: {{value}}.",
+		"custom": "Anpassad …",
+		"customValue": "{{label}} (anpassad)",
+		"moreOptions": "Fler alternativ",
+		"commaSeparated": "Separera värden med kommatecken.",
+		"envTitle": "Glance läser detta från {{reference}}",
+		"included": "Widgeten kommer från en annan fil: <file>{{file}}</file>. Glaze kan ännu inte redigera inkluderade filer.",
+		"alias": "Widgeten är ett YAML-alias (<code>*name</code>) och visar en annan widgets inställningar. Redigera den widgeten eller ändra posten i YAML.",
+		"duration": {
+			"placeholder": "till exempel 90s, 2h",
+			"every": {
+				"seconds_one": "Varje sekund",
+				"seconds_other": "Var {{count}} sekund",
+				"minutes_one": "Varje minut",
+				"minutes_other": "Var {{count}} minut",
+				"hours_one": "Varje timme",
+				"hours_other": "Var {{count}} timme",
+				"days_one": "Varje dag",
+				"days_other": "Var {{count}} dag"
+			},
+			"seconds_one": "{{count}} sekund",
+			"seconds_other": "{{count}} sekunder",
+			"minutes_one": "{{count}} minut",
+			"minutes_other": "{{count}} minuter",
+			"hours_one": "{{count}} timme",
+			"hours_other": "{{count}} timmar",
+			"days_one": "{{count}} dag",
+			"days_other": "{{count}} dagar"
+		},
+		"icon": {
+			"source": "{{label}}: källa",
+			"imageUrl": "Bild-URL",
+			"example": "till exempel {{example}}",
+			"invert": "Invertera i ljusa teman"
+		},
+		"color": {
+			"pick": "{{label}}: välj en färg",
+			"placeholder": "nyans mättnad ljushet",
+			"hex": "{{label}} i hex"
+		},
+		"list": {
+			"moveUp": "Flytta upp {{name}}",
+			"moveDown": "Flytta ned {{name}}",
+			"remove": "Ta bort {{name}}",
+			"add": "Lägg till {{item}}",
+			"itemNumber": "{{item}} {{number}}"
+		},
+		"map": {
+			"newKeyFor": "Ny {{label}} för {{key}}",
+			"editInYaml": "Redigera denna på YAML-fliken",
+			"renameKey": "Byt namn på {{key}}",
+			"rename": "Byt namn",
+			"remove": "Ta bort {{key}}",
+			"name": "Namn",
+			"add": "Lägg till",
+			"enterName": "Ange ett namn först.",
+			"taken": "”{{key}}” finns redan i listan.",
+			"inYaml": "Namn med punkter eller enbart siffror kan läggas till på YAML-fliken."
+		},
+		"any": {
+			"text": "Text",
+			"number": "Tal",
+			"boolean": "Ja/nej",
+			"list": "Lista",
+			"map": "Karta",
+			"typeOf": "{{label}}: typ",
+			"removeItem": "Ta bort {{label}} {{number}}",
+			"newKeyIn": "Ny nyckel i {{label}}",
+			"newKey": "Ny nyckel",
+			"addItem": "Lägg till post"
+		},
+		"base": {
+			"tabName": "Fliknamn",
+			"cssPlaceholder": "till exempel my-card"
+		},
+		"other": {
+			"title": "Övriga alternativ",
+			"unknownFor": "Glance känner inte igen dessa för {{widget}}. De lämnas som de är. Ändra dem på <yaml>YAML-fliken</yaml>.",
+			"unknownType": "Glance känner inte igen denna widgettyp. De lämnas som de är. Ändra dem på <yaml>YAML-fliken</yaml>."
+		},
+		"width": {
+			"inGroup": "Widgetar i en grupp är flikar och delar på gruppens bredd.",
+			"inHead": "Huvudwidgetar kan inte delas. De ligger kvar på en rad ovanför kolumnerna.",
+			"splitLabel": "Kolumner sida vid sida",
+			"label": "Bredd",
+			"full": "Full",
+			"fullLabel": "Full bredd",
+			"fractionLabel_one": "{{fraction}} bredd, {{count}} kolumn",
+			"fractionLabel_other": "{{fraction}} bredd, {{count}} kolumner",
+			"shared_one": "{{count}} widget i denna split-column delar på bredden. Glance ritar lika breda kolumner.",
+			"shared_other": "Alla {{count}} widgetar i denna split-column delar på bredden. Glance ritar lika breda kolumner.",
+			"alone": "Ensam i sin split-column: resten av raden förblir tom tills du släpper en widget bredvid.",
+			"noWidth": "Glance har ingen bredd per widget. ½, ⅓ och ¼ placerar den i en split-column.",
+			"unwrap": "Placera widgetarna under varandra igen",
+			"nested": "Denna split-column ligger i en annan split-column som bestämmer dess yttre bredd."
+		},
+		"template": {
+			"title": "Snabbguide till mallar",
+			"jsonString": "ett värde från svaret (även .Int, .Float, .Bool)",
+			"jsonArray": "en lista att gå igenom med range",
+			"jsonExists": "om ett värde finns",
+			"subrequest": "svaret på en delförfrågan",
+			"options": "ett värde från options",
+			"relativeTime": "”för 2 tim sedan”, som uppdateras",
+			"numbers": "1 234 och 1,2k",
+			"arithmetic": "aritmetik",
+			"text": "texthjälpfunktioner",
+			"classes": "Glances egna CSS-klasser"
+		},
+		"containers": {
+			"name": "Containernamn",
+			"displayName": "Visningsnamn",
+			"url": "URL",
+			"description": "Beskrivning",
+			"icon": "Ikon",
+			"hide": "Dölj denna container",
+			"sameTab": "Öppna på samma flik",
+			"parent": "Överordnad",
+			"parentHint": "Värdet glance.id för containern som denna ska visas under.",
+			"id": "Id"
+		},
+		"errors": {
+			"text": "{{label}}: ange text",
+			"wholeNumber": "{{label}}: ange ett heltal",
+			"min": "{{label}}: använd {{min}} eller mer",
+			"number": "{{label}}: ange ett tal",
+			"variant": "{{label}}: formuläret stöds inte",
+			"boolean": "{{label}}: använd true eller false",
+			"list": "{{label}}: använd en lista",
+			"map": "{{label}}: använd namn med värden",
+			"required": "{{label}} krävs",
+			"duration": "Använd ett tal och en enhet: 30s, 5m, 1h eller 1d",
+			"url": "Börja adressen med http:// eller https://",
+			"wholeNumberPlain": "Ange ett heltal",
+			"minPlain": "Använd {{min}} eller mer",
+			"oneOf": "Använd ett av följande: {{values}}",
+			"color": "Använd nyans mättnad ljushet, till exempel 240 13 95",
+			"booleanPlain": "Använd true eller false"
+		}
+	}
+}
