@@ -1,1 +1,1699 @@
-{}
+{
+	"base": {
+		"type": {
+			"label": "Typ"
+		},
+		"title": {
+			"label": "Titel"
+		},
+		"title-url": {
+			"label": "Titellänk",
+			"help": "Öppnas när du klickar på titeln."
+		},
+		"hide-header": {
+			"label": "Dölj huvudet"
+		},
+		"css-class": {
+			"label": "CSS-klass",
+			"help": "Läggs till på widgeten för din egen CSS."
+		},
+		"cache": {
+			"label": "Uppdatering",
+			"help": "Hur länge Glance behåller data innan de hämtas igen."
+		}
+	},
+	"page": {
+		"name": {
+			"label": "Namn"
+		},
+		"slug": {
+			"label": "URL-sökväg",
+			"help": "Skapas från namnet om fältet är tomt."
+		},
+		"width": {
+			"label": "Bredd",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"slim": {
+					"label": "Smala",
+					"help": "Högst 2 kolumner."
+				},
+				"wide": {
+					"label": "Breda"
+				}
+			}
+		},
+		"desktop-navigation-width": {
+			"label": "Navigeringsbredd",
+			"help": "Bredden på toppnavigeringen på datorer. Följer sidans bredd när fältet är tomt.",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"slim": {
+					"label": "Smala"
+				},
+				"wide": {
+					"label": "Breda"
+				}
+			}
+		},
+		"show-mobile-header": {
+			"label": "Visa sidhuvudet på telefoner"
+		},
+		"hide-desktop-navigation": {
+			"label": "Dölj navigeringen på datorer"
+		},
+		"center-vertically": {
+			"label": "Centrera kolumnerna vertikalt"
+		},
+		"head-widgets": {
+			"label": "Huvudwidgetar",
+			"help": "Redigerat på arbetsytan."
+		},
+		"columns": {
+			"label": "Kolumner",
+			"item": {
+				"label": "Kolumn",
+				"fields": {
+					"size": {
+						"label": "Storlek",
+						"options": {
+							"small": {
+								"label": "Liten"
+							},
+							"full": {
+								"label": "Full"
+							}
+						}
+					},
+					"widgets": {
+						"label": "Widgetar"
+					}
+				}
+			}
+		}
+	},
+	"config": {
+		"server": {
+			"label": "Server",
+			"fields": {
+				"host": {
+					"label": "Lyssningsadress",
+					"help": "Lämna tomt. Ange bara detta om Glance måste lyssna på ett visst nätverksgränssnitt."
+				},
+				"port": {
+					"label": "Lyssningsport (inuti containern)",
+					"help": "Vanligen 8080. Ändra Dockers portmappning för att nå Glance via en annan port."
+				},
+				"proxied": {
+					"label": "Bakom en omvänd proxy",
+					"help": "Läs klientens adress från X-Forwarded-For (krävs för inloggningens frekvensgränser bakom en proxy)."
+				},
+				"assets-path": {
+					"label": "Resursmapp",
+					"help": "En mapp som Glance visar på /assets/ (enligt Glance).",
+					"placeholder": "/app/assets"
+				},
+				"base-url": {
+					"label": "Bassökväg",
+					"help": "Bara när en omvänd proxy visar Glance under en sökväg, till exempel example.com/glance. Börjar med /.",
+					"placeholder": "till exempel /glance"
+				}
+			}
+		},
+		"auth": {
+			"label": "Inloggning",
+			"fields": {
+				"secret-key": {
+					"label": "Hemlig nyckel",
+					"help": "Signerar inloggningssessioner. En ändring loggar ut alla."
+				},
+				"users": {
+					"label": "Användare",
+					"keyLabel": "Användarnamn",
+					"item": {
+						"fields": {
+							"password": {
+								"label": "Lösenord",
+								"help": "Klartext. Använd helst en lösenordshash."
+							},
+							"password-hash": {
+								"label": "Lösenordshash",
+								"help": "En bcrypt-hash."
+							}
+						}
+					}
+				}
+			}
+		},
+		"document": {
+			"label": "Dokument",
+			"fields": {
+				"head": {
+					"label": "Extra <head>-HTML",
+					"warning": "Skript här körs på varje sida i instrumentpanelen."
+				}
+			}
+		},
+		"theme": {
+			"label": "Tema",
+			"fields": {
+				"background-color": {
+					"label": "Bakgrund",
+					"placeholder": "240 8 9"
+				},
+				"primary-color": {
+					"label": "Primär",
+					"placeholder": "43 50 70"
+				},
+				"positive-color": {
+					"label": "Positiv",
+					"help": "Samma som primär när fältet är tomt."
+				},
+				"negative-color": {
+					"label": "Negativ",
+					"placeholder": "0 70 70"
+				},
+				"light": {
+					"label": "Ljust tema"
+				},
+				"contrast-multiplier": {
+					"label": "Kontrast"
+				},
+				"text-saturation-multiplier": {
+					"label": "Textmättnad"
+				},
+				"custom-css-file": {
+					"label": "Egen CSS-fil",
+					"placeholder": "/assets/custom.css"
+				},
+				"disable-picker": {
+					"label": "Dölj temaväljaren"
+				},
+				"presets": {
+					"label": "Förinställningar",
+					"keyLabel": "Förinställningens namn",
+					"item": {
+						"fields": {
+							"background-color": {
+								"label": "Bakgrund",
+								"placeholder": "240 8 9"
+							},
+							"primary-color": {
+								"label": "Primär",
+								"placeholder": "43 50 70"
+							},
+							"positive-color": {
+								"label": "Positiv",
+								"help": "Samma som primär när fältet är tomt."
+							},
+							"negative-color": {
+								"label": "Negativ",
+								"placeholder": "0 70 70"
+							},
+							"light": {
+								"label": "Ljust tema"
+							},
+							"contrast-multiplier": {
+								"label": "Kontrast"
+							},
+							"text-saturation-multiplier": {
+								"label": "Textmättnad"
+							}
+						}
+					}
+				}
+			}
+		},
+		"branding": {
+			"label": "Profilering",
+			"fields": {
+				"hide-footer": {
+					"label": "Dölj sidfoten"
+				},
+				"custom-footer": {
+					"label": "Egen sidfot (HTML)"
+				},
+				"logo-text": {
+					"label": "Logotyptext",
+					"placeholder": "G"
+				},
+				"logo-url": {
+					"label": "Logotypbild",
+					"help": "Ersätter logotyptexten."
+				},
+				"favicon-url": {
+					"label": "Favicon"
+				},
+				"app-name": {
+					"label": "Appnamn",
+					"placeholder": "Glance"
+				},
+				"app-icon-url": {
+					"label": "Appikon",
+					"help": "Används när instrumentpanelen installeras som app."
+				},
+				"app-background-color": {
+					"label": "Appbakgrund",
+					"help": "En CSS-färg som används när instrumentpanelen installeras som app. När fältet är tomt används temats bakgrund.",
+					"placeholder": "#151519"
+				}
+			}
+		},
+		"pages": {
+			"label": "Sidor",
+			"item": {
+				"label": "Sida",
+				"fields": {
+					"name": {
+						"label": "Namn"
+					},
+					"slug": {
+						"label": "Slug"
+					},
+					"width": {
+						"label": "Bredd"
+					},
+					"desktop-navigation-width": {
+						"label": "Navigeringsbredd på datorer"
+					},
+					"show-mobile-header": {
+						"label": "Visa sidhuvudet på mobila enheter"
+					},
+					"hide-desktop-navigation": {
+						"label": "Dölj navigeringen på datorer"
+					},
+					"center-vertically": {
+						"label": "Centrera vertikalt"
+					},
+					"head-widgets": {
+						"label": "Huvudwidgetar"
+					},
+					"columns": {
+						"label": "Kolumner",
+						"item": {
+							"label": "Kolumn",
+							"fields": {
+								"size": {
+									"label": "Storlek"
+								},
+								"widgets": {
+									"label": "Widgetar"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"widget": {
+		"calendar": {
+			"name": "Kalender",
+			"description": "En månadskalender.",
+			"fields": {
+				"first-day-of-week": {
+					"label": "Veckan börjar på",
+					"options": {
+						"monday": {
+							"label": "Måndag"
+						},
+						"tuesday": {
+							"label": "Tisdag"
+						},
+						"wednesday": {
+							"label": "Onsdag"
+						},
+						"thursday": {
+							"label": "Torsdag"
+						},
+						"friday": {
+							"label": "Fredag"
+						},
+						"saturday": {
+							"label": "Lördag"
+						},
+						"sunday": {
+							"label": "Söndag"
+						}
+					}
+				}
+			}
+		},
+		"calendar-legacy": {
+			"name": "Kalender (äldre)",
+			"description": "Den äldre kalenderwidgeten. Använd Kalender för nya sidor.",
+			"fields": {
+				"calendar": {
+					"label": "Kalender",
+					"fields": {
+						"currentday": {
+							"label": "Aktuell dag"
+						},
+						"currentweeknumber": {
+							"label": "Aktuellt veckonummer"
+						},
+						"currentmonthname": {
+							"label": "Aktuellt månadsnamn"
+						},
+						"currentyear": {
+							"label": "Aktuellt år"
+						},
+						"days": {
+							"label": "Dagar",
+							"item": {
+								"label": "Dag"
+							}
+						}
+					}
+				},
+				"start-sunday": {
+					"label": "Veckan börjar på söndag"
+				}
+			}
+		},
+		"clock": {
+			"name": "Klocka",
+			"description": "Tiden här och i andra tidszoner.",
+			"fields": {
+				"hour-format": {
+					"label": "Klocka",
+					"options": {
+						"12h": {
+							"label": "12 timmar"
+						},
+						"24h": {
+							"label": "24 timmar"
+						}
+					}
+				},
+				"timezones": {
+					"label": "Andra tidszoner",
+					"item": {
+						"label": "Annan tidszon",
+						"fields": {
+							"timezone": {
+								"label": "Tidszon",
+								"help": "Ett namn från tz-databasen.",
+								"placeholder": "Europe/Amsterdam"
+							},
+							"label": {
+								"label": "Etikett",
+								"placeholder": "Hem"
+							}
+						}
+					}
+				}
+			}
+		},
+		"weather": {
+			"name": "Väder",
+			"description": "Aktuellt väder och de närmaste timmarna från Open-Meteo.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"location": {
+					"label": "Plats",
+					"help": "Ett ortnamn. Lägg till landet om namnet inte är unikt.",
+					"placeholder": "Amsterdam, Nederländerna"
+				},
+				"show-area-name": {
+					"label": "Visa områdets namn"
+				},
+				"hide-location": {
+					"label": "Dölj platsen"
+				},
+				"hour-format": {
+					"label": "Klocka",
+					"options": {
+						"12h": {
+							"label": "12 timmar"
+						},
+						"24h": {
+							"label": "24 timmar"
+						}
+					}
+				},
+				"units": {
+					"label": "Enheter",
+					"options": {
+						"metric": {
+							"label": "Metriska (°C)"
+						},
+						"imperial": {
+							"label": "Brittiska (°F)"
+						}
+					}
+				}
+			}
+		},
+		"bookmarks": {
+			"name": "Bokmärken",
+			"description": "Grupper med länkar.",
+			"fields": {
+				"groups": {
+					"label": "Grupper",
+					"item": {
+						"label": "Grupp",
+						"fields": {
+							"title": {
+								"label": "Gruppnamn"
+							},
+							"color": {
+								"label": "Färg",
+								"help": "Använder temats primärfärg när fältet är tomt."
+							},
+							"same-tab": {
+								"label": "Öppna länkar på samma flik"
+							},
+							"hide-arrow": {
+								"label": "Dölj pilarna"
+							},
+							"target": {
+								"label": "Länkmål",
+								"placeholder": "_blank"
+							},
+							"links": {
+								"label": "Länkar",
+								"item": {
+									"label": "Länk",
+									"fields": {
+										"title": {
+											"label": "Titel"
+										},
+										"url": {
+											"label": "URL"
+										},
+										"description": {
+											"label": "Beskrivning"
+										},
+										"icon": {
+											"label": "Ikon",
+											"help": "si:name (Simple Icons), di:name (Dashboard Icons), sh:name (selfh.st), mdi:name eller en bild-URL. Börja med ”auto-invert ” för att invertera i ljusa teman."
+										},
+										"same-tab": {
+											"label": "Öppna på samma flik"
+										},
+										"hide-arrow": {
+											"label": "Dölj pilen"
+										},
+										"target": {
+											"label": "Länkmål",
+											"placeholder": "_blank"
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"iframe": {
+			"name": "Iframe",
+			"description": "En annan webbsida inuti en widget.",
+			"fields": {
+				"source": {
+					"label": "Sidans URL",
+					"placeholder": "https://example.com",
+					"warning": "Sidan måste tillåta visning i en ram (utan X-Frame-Options)."
+				},
+				"height": {
+					"label": "Höjd (px)",
+					"help": "I Glance v0.8.7 blir höjden 50 px om den saknas (dokumentationen anger 300). Ange därför höjden."
+				}
+			}
+		},
+		"html": {
+			"name": "HTML",
+			"description": "Din egen HTML visas som den är.",
+			"fields": {
+				"source": {
+					"label": "HTML",
+					"warning": "Denna HTML saneras inte. Skript i den körs på din instrumentpanel."
+				}
+			}
+		},
+		"hacker-news": {
+			"name": "Hacker News",
+			"description": "Topprubriker från Hacker News.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"limit": {
+					"label": "Antal poster"
+				},
+				"sort-by": {
+					"label": "Artiklar",
+					"options": {
+						"top": {
+							"label": "Topp"
+						},
+						"new": {
+							"label": "Nya"
+						},
+						"best": {
+							"label": "Bästa"
+						}
+					}
+				},
+				"extra-sort-by": {
+					"label": "Sortera sedan efter",
+					"help": "Sorterar artiklarna på nytt efter kommentarer och poäng.",
+					"options": {
+						"engagement": {
+							"label": "Engagemang"
+						}
+					}
+				},
+				"collapse-after": {
+					"label": "Visa före ”Visa mer”",
+					"help": "Hur många poster som visas innan resten fälls ihop. -1 visar alla."
+				},
+				"comments-url-template": {
+					"label": "Kommentarslänk",
+					"help": "Där ett inläggs kommentarer öppnas. {POST-ID} ersätts.",
+					"placeholder": "https://news.ycombinator.com/item?id={POST-ID}"
+				}
+			}
+		},
+		"releases": {
+			"name": "Utgåvor",
+			"description": "Senaste utgåvorna från projekt på GitHub, GitLab, Codeberg och Docker Hub.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"repositories": {
+					"label": "Kodförråd",
+					"item": {
+						"label": "Kodförråd",
+						"variants": {
+							"0": {
+								"label": "Kodförråd",
+								"help": "owner/repo för GitHub. Börja med gitlab:, dockerhub: eller codeberg: för andra källor.",
+								"placeholder": "glanceapp/glance"
+							},
+							"1": {
+								"label": "Kodförråd med alternativ",
+								"fields": {
+									"include-prereleases": {
+										"label": "Inkludera förhandsutgåvor"
+									},
+									"repository": {
+										"label": "Kodförråd",
+										"placeholder": "glanceapp/glance"
+									}
+								}
+							}
+						}
+					}
+				},
+				"token": {
+					"label": "GitHub-token",
+					"help": "Höjer GitHubs anropsgräns. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+				},
+				"gitlab-token": {
+					"label": "GitLab-token",
+					"help": "Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+				},
+				"limit": {
+					"label": "Antal poster"
+				},
+				"collapse-after": {
+					"label": "Visa före ”Visa mer”",
+					"help": "Hur många poster som visas innan resten fälls ihop. -1 visar alla."
+				},
+				"show-source-icon": {
+					"label": "Visa källans ikon"
+				}
+			}
+		},
+		"videos": {
+			"name": "Videor",
+			"description": "Senaste videorna från YouTube-kanaler och spellistor.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"video-url-template": {
+					"label": "Videolänk",
+					"help": "Var en video öppnas. {VIDEO-ID} ersätts.",
+					"placeholder": "https://www.youtube.com/watch?v={VIDEO-ID}"
+				},
+				"style": {
+					"label": "Layout",
+					"options": {
+						"horizontal-cards": {
+							"label": "Kort på rad"
+						},
+						"grid-cards": {
+							"label": "Rutnät med kort"
+						},
+						"vertical-list": {
+							"label": "Lista"
+						}
+					}
+				},
+				"collapse-after": {
+					"label": "Visa före ”Visa mer”",
+					"help": "Hur många poster som visas innan resten fälls ihop. -1 visar alla."
+				},
+				"collapse-after-rows": {
+					"label": "Rader före ”Visa mer”",
+					"help": "För rutnätslayouten. -1 visar allt."
+				},
+				"channels": {
+					"label": "Kanaler",
+					"help": "YouTube-kanalernas ID (de börjar med UC).",
+					"item": {
+						"label": "Kanal-ID",
+						"placeholder": "UCXuqSBlHAE6Xw-yeJA0Tunw"
+					}
+				},
+				"playlists": {
+					"label": "Spellistor",
+					"item": {
+						"label": "Spellistans ID"
+					}
+				},
+				"limit": {
+					"label": "Antal poster"
+				},
+				"include-shorts": {
+					"label": "Inkludera Shorts"
+				}
+			}
+		},
+		"markets": {
+			"name": "Marknader",
+			"description": "Aktie- och kryptopriser från Yahoo Finance.",
+			"fields": {
+				"markets": {
+					"label": "Marknader",
+					"item": {
+						"label": "Marknad",
+						"fields": {
+							"name": {
+								"label": "Namn",
+								"placeholder": "S&P 500"
+							},
+							"symbol": {
+								"label": "Symbol",
+								"placeholder": "SPY"
+							},
+							"chart-link": {
+								"label": "Diagramlänk"
+							},
+							"symbol-link": {
+								"label": "Symbollänk"
+							}
+						}
+					}
+				},
+				"sort-by": {
+					"label": "Sortera efter",
+					"help": "Lämna tomt för att behålla din ordning.",
+					"options": {
+						"change": {
+							"label": "Förändring (%)"
+						},
+						"absolute-change": {
+							"label": "Förändring (absolut)"
+						}
+					}
+				},
+				"chart-link-template": {
+					"label": "Diagramlänk",
+					"help": "Används för varje marknad som saknar en egen. {SYMBOL} ersätts.",
+					"placeholder": "https://www.tradingview.com/chart/?symbol={SYMBOL}"
+				},
+				"symbol-link-template": {
+					"label": "Symbollänk",
+					"help": "Används för varje marknad som saknar en egen. {SYMBOL} ersätts.",
+					"placeholder": "https://www.google.com/search?q={SYMBOL}"
+				},
+				"stocks": {
+					"label": "Aktier (gammalt namn)",
+					"help": "Det gamla namnet på marknadslistan, som används när ”Marknader” är tomt. Använd helst Marknader.",
+					"item": {
+						"label": "Aktier (gammalt namn)",
+						"fields": {
+							"name": {
+								"label": "Namn"
+							},
+							"symbol": {
+								"label": "Symbol"
+							},
+							"chart-link": {
+								"label": "Diagramlänk"
+							},
+							"symbol-link": {
+								"label": "Symbollänk"
+							}
+						}
+					}
+				}
+			}
+		},
+		"reddit": {
+			"name": "Reddit",
+			"description": "Inlägg från en subreddit.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"subreddit": {
+					"label": "Subreddit",
+					"help": "Utan r/.",
+					"placeholder": "selfhosted"
+				},
+				"sort-by": {
+					"label": "Sortera efter",
+					"options": {
+						"hot": {
+							"label": "Populära"
+						},
+						"new": {
+							"label": "Nya"
+						},
+						"top": {
+							"label": "Topp"
+						},
+						"rising": {
+							"label": "På uppgång"
+						}
+					}
+				},
+				"top-period": {
+					"label": "Populärast under",
+					"help": "Endast för ”Populärast”.",
+					"options": {
+						"hour": {
+							"label": "Timme"
+						},
+						"day": {
+							"label": "Dag"
+						},
+						"week": {
+							"label": "Vecka"
+						},
+						"month": {
+							"label": "Månad"
+						},
+						"year": {
+							"label": "År"
+						},
+						"all": {
+							"label": "Alla tider"
+						}
+					}
+				},
+				"search": {
+					"label": "Sök",
+					"help": "Fungerar bara med appautentisering (Reddits API-regler)."
+				},
+				"limit": {
+					"label": "Antal poster"
+				},
+				"style": {
+					"label": "Layout",
+					"options": {
+						"vertical-list": {
+							"label": "Lista"
+						},
+						"horizontal-cards": {
+							"label": "Kort på rad"
+						},
+						"vertical-cards": {
+							"label": "Kort under varandra"
+						}
+					}
+				},
+				"proxy": {
+					"label": "Proxy",
+					"variants": {
+						"0": {
+							"label": "Proxy-URL",
+							"placeholder": "http://user:pass@proxy:8080"
+						},
+						"1": {
+							"label": "Proxyinställningar",
+							"fields": {
+								"url": {
+									"label": "Proxy-URL"
+								},
+								"allow-insecure": {
+									"label": "Tillåt ogiltiga certifikat"
+								},
+								"timeout": {
+									"label": "Tidsgräns"
+								}
+							}
+						}
+					}
+				},
+				"show-thumbnails": {
+					"label": "Visa miniatyrer"
+				},
+				"show-flairs": {
+					"label": "Visa etiketter"
+				},
+				"extra-sort-by": {
+					"label": "Sortera sedan efter",
+					"options": {
+						"engagement": {
+							"label": "Engagemang"
+						}
+					}
+				},
+				"comments-url-template": {
+					"label": "Kommentarslänk",
+					"help": "{POST-PATH}, {POST-ID} och {SUBREDDIT} ersätts.",
+					"placeholder": "https://www.reddit.com/{POST-PATH}"
+				},
+				"collapse-after": {
+					"label": "Visa före ”Visa mer”",
+					"help": "Hur många poster som visas innan resten fälls ihop. -1 visar alla."
+				},
+				"request-url-template": {
+					"label": "Begär via",
+					"help": "Hämtar Reddit via en annan adress som måste innehålla {REQUEST-URL}.",
+					"placeholder": "https://proxy.example.com/?url={REQUEST-URL}"
+				},
+				"app-auth": {
+					"label": "Appautentisering",
+					"help": "En Reddit-app (namn, klient-ID och hemlighet). Ange alla tre eller inga.",
+					"fields": {
+						"name": {
+							"label": "Appnamn"
+						},
+						"id": {
+							"label": "Klient-ID"
+						},
+						"secret": {
+							"label": "Klienthemlighet",
+							"help": "Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+						}
+					}
+				}
+			}
+		},
+		"rss": {
+			"name": "RSS",
+			"description": "Poster från ett eller flera RSS- eller Atom-flöden.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"feeds": {
+					"label": "Flöden",
+					"item": {
+						"label": "Flöde",
+						"fields": {
+							"url": {
+								"label": "Flödets URL"
+							},
+							"title": {
+								"label": "Titel",
+								"help": "Använder flödets egen titel när fältet är tomt."
+							},
+							"hide-categories": {
+								"label": "Dölj kategorier",
+								"help": "Endast detaljerad lista."
+							},
+							"hide-description": {
+								"label": "Dölj beskrivningen",
+								"help": "Endast detaljerad lista."
+							},
+							"limit": {
+								"label": "Poster från detta flöde"
+							},
+							"item-link-prefix": {
+								"label": "Prefix för postlänkar"
+							},
+							"thumbnail-link-prefix": {
+								"label": "Prefix för miniatyrlänkar"
+							},
+							"headers": {
+								"label": "Rubriker",
+								"help": "Skickas med varje begäran, till exempel Authorization eller X-Api-Key.",
+								"keyLabel": "Huvud"
+							}
+						}
+					}
+				},
+				"style": {
+					"label": "Layout",
+					"options": {
+						"vertical-list": {
+							"label": "Lista"
+						},
+						"detailed-list": {
+							"label": "Detaljerad lista"
+						},
+						"horizontal-cards": {
+							"label": "Kort på rad"
+						},
+						"horizontal-cards-2": {
+							"label": "Kort på rad (stora)"
+						}
+					}
+				},
+				"thumbnail-height": {
+					"label": "Miniatyrhöjd (rem)",
+					"help": "Endast kortlayouter."
+				},
+				"card-height": {
+					"label": "Korthöjd (rem)",
+					"help": "Endast kortlayouter."
+				},
+				"limit": {
+					"label": "Antal poster"
+				},
+				"collapse-after": {
+					"label": "Visa före ”Visa mer”",
+					"help": "Hur många poster som visas innan resten fälls ihop. -1 visar alla."
+				},
+				"single-line-titles": {
+					"label": "Titlar på en rad"
+				},
+				"preserve-order": {
+					"label": "Behåll flödenas ordning",
+					"help": "I stället för att sortera efter datum."
+				}
+			}
+		},
+		"monitor": {
+			"name": "Övervakning",
+			"description": "Om dina webbplatser och tjänster är tillgängliga.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"sites": {
+					"label": "Webbplatser",
+					"item": {
+						"label": "Webbplats",
+						"fields": {
+							"url": {
+								"label": "URL",
+								"help": "Öppnas när webbplatsen klickas. Kontrolleras också om ingen kontroll-URL har angetts."
+							},
+							"check-url": {
+								"label": "Kontroll-URL",
+								"help": "Kontrolleras i stället för URL:en, till exempel en intern adress."
+							},
+							"allow-insecure": {
+								"label": "Tillåt ogiltiga certifikat"
+							},
+							"timeout": {
+								"label": "Tidsgräns"
+							},
+							"basic-auth": {
+								"label": "Grundläggande autentisering",
+								"fields": {
+									"username": {
+										"label": "Användarnamn"
+									},
+									"password": {
+										"label": "Lösenord",
+										"help": "Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+									}
+								}
+							},
+							"error-url": {
+								"label": "Fel-URL",
+								"help": "Öppnas i stället för URL:en när webbplatsen ligger nere."
+							},
+							"title": {
+								"label": "Titel"
+							},
+							"icon": {
+								"label": "Ikon",
+								"help": "si:name (Simple Icons), di:name (Dashboard Icons), sh:name (selfh.st), mdi:name eller en bild-URL. Börja med ”auto-invert ” för att invertera i ljusa teman."
+							},
+							"same-tab": {
+								"label": "Öppna på samma flik"
+							},
+							"alt-status-codes": {
+								"label": "Också godkända",
+								"help": "Statuskoder som räknas som tillgängliga utöver 200.",
+								"item": {
+									"label": "Också godkända"
+								}
+							}
+						}
+					}
+				},
+				"show-failing-only": {
+					"label": "Visa bara webbplatser som inte svarar"
+				},
+				"style": {
+					"label": "Layout",
+					"help": "Lämna tomt för standardlayouten.",
+					"options": {
+						"compact": {
+							"label": "Kompakt"
+						}
+					}
+				}
+			}
+		},
+		"twitch-top-games": {
+			"name": "Populäraste spelen på Twitch",
+			"description": "De mest visade spelen på Twitch.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"exclude": {
+					"label": "Utelämna",
+					"item": {
+						"label": "Spelets slug",
+						"placeholder": "just-chatting"
+					}
+				},
+				"limit": {
+					"label": "Antal poster"
+				},
+				"collapse-after": {
+					"label": "Visa före ”Visa mer”",
+					"help": "Hur många poster som visas innan resten fälls ihop. -1 visar alla."
+				}
+			}
+		},
+		"twitch-channels": {
+			"name": "Twitch-kanaler",
+			"description": "Vilka Twitch-kanaler som sänder live.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"channels": {
+					"label": "Kanaler",
+					"item": {
+						"label": "Kanalnamn",
+						"placeholder": "theprimeagen"
+					}
+				},
+				"collapse-after": {
+					"label": "Visa före ”Visa mer”",
+					"help": "Hur många poster som visas innan resten fälls ihop. -1 visar alla."
+				},
+				"sort-by": {
+					"label": "Sortera efter",
+					"options": {
+						"viewers": {
+							"label": "Tittare"
+						},
+						"live": {
+							"label": "Live först"
+						}
+					}
+				}
+			}
+		},
+		"lobsters": {
+			"name": "Lobsters",
+			"description": "Artiklar från lobste.rs eller en annan Lobsters-webbplats.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"instance-url": {
+					"label": "Webbplats",
+					"placeholder": "https://lobste.rs/"
+				},
+				"custom-url": {
+					"label": "Egen flödes-URL",
+					"help": "En JSON-flödes-URL som åsidosätter webbplats, sortering och taggar."
+				},
+				"limit": {
+					"label": "Antal poster"
+				},
+				"collapse-after": {
+					"label": "Visa före ”Visa mer”",
+					"help": "Hur många poster som visas innan resten fälls ihop. -1 visar alla."
+				},
+				"sort-by": {
+					"label": "Sortera efter",
+					"options": {
+						"hot": {
+							"label": "Populära"
+						},
+						"new": {
+							"label": "Nya"
+						}
+					}
+				},
+				"tags": {
+					"label": "Bara dessa taggar",
+					"item": {
+						"label": "Tagg",
+						"placeholder": "linux"
+					}
+				}
+			}
+		},
+		"change-detection": {
+			"name": "Ändringsövervakning",
+			"description": "Senaste ändringarna som hittats av changedetection.io.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"watches": {
+					"label": "Bara dessa bevakningar",
+					"help": "Lämna tomt för att visa alla bevakningar.",
+					"item": {
+						"label": "Bevakningens UUID"
+					}
+				},
+				"instance-url": {
+					"label": "Instans-URL"
+				},
+				"token": {
+					"label": "API-nyckel",
+					"help": "Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+				},
+				"limit": {
+					"label": "Antal poster"
+				},
+				"collapse-after": {
+					"label": "Visa före ”Visa mer”",
+					"help": "Hur många poster som visas innan resten fälls ihop. -1 visar alla."
+				}
+			}
+		},
+		"repository": {
+			"name": "Kodförråd",
+			"description": "Ändringsförslag, ärenden och incheckningar i ett GitHub-kodförråd.",
+			"fields": {
+				"repository": {
+					"label": "Kodförråd",
+					"help": "owner/repo på GitHub.",
+					"placeholder": "glanceapp/glance"
+				},
+				"token": {
+					"label": "GitHub-token",
+					"help": "Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+				},
+				"pull-requests-limit": {
+					"label": "Ändringsförslag",
+					"help": "Hur många som visas. -1 döljer dem."
+				},
+				"issues-limit": {
+					"label": "Ärenden",
+					"help": "Hur många som visas. -1 döljer dem."
+				},
+				"commits-limit": {
+					"label": "Incheckningar",
+					"help": "Hur många som visas. -1 döljer dem."
+				}
+			}
+		},
+		"search": {
+			"name": "Sök",
+			"description": "Ett sökfält med bang-kommandon som genvägar.",
+			"fields": {
+				"search-engine": {
+					"label": "Sökmotor",
+					"help": "Ett namn från listan eller en egen URL med {QUERY} där sökningen ska vara.",
+					"options": {
+						"duckduckgo": {
+							"label": "DuckDuckGo"
+						},
+						"google": {
+							"label": "Google"
+						},
+						"bing": {
+							"label": "Bing"
+						},
+						"perplexity": {
+							"label": "Perplexity"
+						},
+						"kagi": {
+							"label": "Kagi"
+						},
+						"startpage": {
+							"label": "Startpage"
+						}
+					}
+				},
+				"bangs": {
+					"label": "Bang-kommandon",
+					"help": "Skriv genvägen före sökningen för att använda en annan webbplats.",
+					"item": {
+						"label": "Bang-kommando",
+						"fields": {
+							"title": {
+								"label": "Titel"
+							},
+							"shortcut": {
+								"label": "Genväg",
+								"placeholder": "!yt"
+							},
+							"url": {
+								"label": "URL",
+								"help": "{QUERY} ersätts med din sökning.",
+								"placeholder": "https://www.youtube.com/results?search_query={QUERY}"
+							}
+						}
+					}
+				},
+				"new-tab": {
+					"label": "Öppna resultat i en ny flik"
+				},
+				"target": {
+					"label": "Länkmål",
+					"placeholder": "_blank"
+				},
+				"autofocus": {
+					"label": "Fokusera sökfältet vid inläsning"
+				},
+				"placeholder": {
+					"label": "Platshållare"
+				}
+			}
+		},
+		"extension": {
+			"name": "Tillägg",
+			"description": "HTML från din egen tjänst, visad som en widget.",
+			"fields": {
+				"url": {
+					"label": "URL",
+					"help": "Din tjänsts adress. Den svarar med widgetens HTML."
+				},
+				"fallback-content-type": {
+					"label": "Innehållstyp",
+					"help": "Används när svaret saknar rubriken Widget-Content-Type.",
+					"options": {
+						"html": {
+							"label": "HTML"
+						}
+					}
+				},
+				"parameters": {
+					"label": "Sökparametrar",
+					"help": "Läggs till i URL:en. En parameter med flera värden upprepas.",
+					"keyLabel": "Parameter",
+					"item": {
+						"label": "Värde",
+						"variants": {
+							"0": {
+								"label": "Ett värde"
+							},
+							"1": {
+								"label": "Flera värden",
+								"item": {
+									"label": "Värde"
+								}
+							}
+						}
+					}
+				},
+				"headers": {
+					"label": "Rubriker",
+					"help": "Skickas med varje begäran, till exempel Authorization eller X-Api-Key.",
+					"keyLabel": "Huvud"
+				},
+				"allow-potentially-dangerous-html": {
+					"label": "Tillåt osäker HTML",
+					"warning": "Tilläggets HTML visas utan sanering. Aktivera bara för en tjänst du litar på."
+				}
+			}
+		},
+		"group": {
+			"name": "Grupp (flikar)",
+			"description": "Flera widgetar som flikar.",
+			"fields": {
+				"widgets": {
+					"label": "Flikar",
+					"help": "Dra widgetar till gruppen på arbetsytan."
+				}
+			}
+		},
+		"dns-stats": {
+			"name": "DNS-statistik",
+			"description": "Statistik från AdGuard Home, Pi-hole eller Technitium.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"service": {
+					"label": "Tjänst",
+					"help": "Glance v0.8.7 godtar inte en tom tjänst (dokumentationen anger pihole som standard).",
+					"options": {
+						"adguard": {
+							"label": "AdGuard Home"
+						},
+						"pihole-v6": {
+							"label": "Pi-hole 6+"
+						},
+						"pihole": {
+							"label": "Pi-hole 5 och äldre"
+						},
+						"technitium": {
+							"label": "Technitium"
+						}
+					}
+				},
+				"url": {
+					"label": "URL",
+					"placeholder": "http://pihole.local"
+				},
+				"token": {
+					"label": "API-token",
+					"help": "Pi-hole 5 och Technitium. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+				},
+				"username": {
+					"label": "Användarnamn",
+					"help": "Endast AdGuard Home."
+				},
+				"password": {
+					"label": "Lösenord",
+					"help": "AdGuard Home och Pi-hole 6. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+				},
+				"hour-format": {
+					"label": "Klocka",
+					"options": {
+						"12h": {
+							"label": "12 timmar"
+						},
+						"24h": {
+							"label": "24 timmar"
+						}
+					}
+				},
+				"hide-graph": {
+					"label": "Dölj diagrammet"
+				},
+				"hide-top-domains": {
+					"label": "Dölj mest blockerade domäner"
+				},
+				"allow-insecure": {
+					"label": "Tillåt ogiltiga certifikat"
+				}
+			}
+		},
+		"split-column": {
+			"name": "Delad kolumn",
+			"description": "Widgetar sida vid sida i lika breda kolumner.",
+			"fields": {
+				"widgets": {
+					"label": "Widgetar",
+					"help": "Släpp widgetar bredvid varandra på arbetsytan."
+				},
+				"max-columns": {
+					"label": "Kolumner",
+					"help": "Glance använder minst 2. Alla widgetar får samma bredd."
+				}
+			}
+		},
+		"custom-api": {
+			"name": "Eget API",
+			"description": "Data från valfritt JSON-API, visade med din egen mall.",
+			"groups": {
+				"request": "Begäran",
+				"template": "Mall"
+			},
+			"fields": {
+				"url": {
+					"label": "URL",
+					"help": "Adressen att hämta från. Utan den renderas mallen fortfarande, men utan data.",
+					"placeholder": "https://api.example.com/v1/status"
+				},
+				"method": {
+					"label": "Metod",
+					"help": "GET som standard, POST när en meddelandekropp anges."
+				},
+				"headers": {
+					"label": "Rubriker",
+					"help": "Skickas med varje begäran, till exempel Authorization eller X-Api-Key.",
+					"keyLabel": "Huvud"
+				},
+				"parameters": {
+					"label": "Sökparametrar",
+					"help": "Läggs till i URL:en. En parameter med flera värden upprepas.",
+					"keyLabel": "Parameter",
+					"item": {
+						"label": "Värde",
+						"variants": {
+							"0": {
+								"label": "Ett värde"
+							},
+							"1": {
+								"label": "Flera värden",
+								"item": {
+									"label": "Värde"
+								}
+							}
+						}
+					}
+				},
+				"body-type": {
+					"label": "Typ av meddelandekropp",
+					"options": {
+						"json": {
+							"label": "JSON",
+							"help": "Meddelandekroppen skickas som JSON."
+						},
+						"string": {
+							"label": "Text",
+							"help": "Meddelandekroppen måste vara en sträng."
+						}
+					}
+				},
+				"body": {
+					"label": "Meddelandekropp",
+					"help": "Skickas med begäran. Valfritt YAML-värde, som skickas som JSON om typen inte är text."
+				},
+				"basic-auth": {
+					"label": "Grundläggande autentisering",
+					"fields": {
+						"username": {
+							"label": "Användarnamn"
+						},
+						"password": {
+							"label": "Lösenord",
+							"help": "Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+						}
+					}
+				},
+				"allow-insecure": {
+					"label": "Tillåt ogiltiga certifikat"
+				},
+				"skip-json-validation": {
+					"label": "Kontrollera inte att svaret är JSON"
+				},
+				"subrequests": {
+					"label": "Delförfrågningar",
+					"help": "Fler förfrågningar. Använd dem i mallen med .Subrequest \"name\".",
+					"keyLabel": "Namn",
+					"item": {
+						"fields": {
+							"url": {
+								"label": "URL",
+								"help": "Adressen att hämta från. Utan den renderas mallen fortfarande, men utan data.",
+								"placeholder": "https://api.example.com/v1/status"
+							},
+							"allow-insecure": {
+								"label": "Tillåt ogiltiga certifikat"
+							},
+							"headers": {
+								"label": "Rubriker",
+								"help": "Skickas med varje begäran, till exempel Authorization eller X-Api-Key.",
+								"keyLabel": "Huvud"
+							},
+							"parameters": {
+								"label": "Sökparametrar",
+								"help": "Läggs till i URL:en. En parameter med flera värden upprepas.",
+								"keyLabel": "Parameter",
+								"item": {
+									"label": "Värde",
+									"variants": {
+										"0": {
+											"label": "Ett värde"
+										},
+										"1": {
+											"label": "Flera värden",
+											"item": {
+												"label": "Värde"
+											}
+										}
+									}
+								}
+							},
+							"method": {
+								"label": "Metod",
+								"help": "GET som standard, POST när en meddelandekropp anges."
+							},
+							"body-type": {
+								"label": "Typ av meddelandekropp",
+								"options": {
+									"json": {
+										"label": "JSON",
+										"help": "Meddelandekroppen skickas som JSON."
+									},
+									"string": {
+										"label": "Text",
+										"help": "Meddelandekroppen måste vara en sträng."
+									}
+								}
+							},
+							"body": {
+								"label": "Meddelandekropp",
+								"help": "Skickas med begäran. Valfritt YAML-värde, som skickas som JSON om typen inte är text."
+							},
+							"skip-json-validation": {
+								"label": "Kontrollera inte att svaret är JSON"
+							},
+							"basic-auth": {
+								"label": "Grundläggande autentisering",
+								"fields": {
+									"username": {
+										"label": "Användarnamn"
+									},
+									"password": {
+										"label": "Lösenord",
+										"help": "Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+									}
+								}
+							}
+						}
+					}
+				},
+				"options": {
+					"label": "Alternativ",
+					"help": "Värden för mallen, läses med .Options.StringOr \"name\" \"default\".",
+					"keyLabel": "Alternativ"
+				},
+				"template": {
+					"label": "Mall",
+					"help": "HTML med Go-malluttryck. Svaret är .JSON."
+				},
+				"frameless": {
+					"label": "Ingen ram runt widgeten"
+				}
+			}
+		},
+		"docker-containers": {
+			"name": "Docker-containrar",
+			"description": "Dina containrar och om de körs.",
+			"groups": {
+				"display": "Visa"
+			},
+			"fields": {
+				"hide-by-default": {
+					"label": "Dölj om de inte är märkta",
+					"help": "Visa bara containrar med glance.hide=false."
+				},
+				"running-only": {
+					"label": "Bara körande containrar"
+				},
+				"category": {
+					"label": "Kategori",
+					"help": "Bara containrar med denna glance.category-etikett."
+				},
+				"sock-path": {
+					"label": "Docker-socket",
+					"help": "En sökväg eller tcp://host:2375 för ett fjärranslutet Docker-API.",
+					"placeholder": "/var/run/docker.sock"
+				},
+				"format-container-names": {
+					"label": "Städa upp containernamn"
+				},
+				"containers": {
+					"label": "Containeretiketter",
+					"help": "Glance-etiketter (name, url, icon, description, …) per container utan att ändra Docker.",
+					"keyLabel": "Containernamn",
+					"item": {
+						"label": "Etiketter",
+						"keyLabel": "Etikett"
+					}
+				}
+			}
+		},
+		"server-stats": {
+			"name": "Serverstatistik",
+			"description": "CPU-, minnes- och diskanvändning för denna eller andra servrar.",
+			"fields": {
+				"servers": {
+					"label": "Servrar",
+					"help": "Lämna tomt för servern som Glance körs på.",
+					"item": {
+						"label": "Server",
+						"fields": {
+							"cpu-temp-sensor": {
+								"label": "CPU-temperatursensor",
+								"help": "Ett sensornamn från `glance sensors:print`."
+							},
+							"hide-mountpoints-by-default": {
+								"label": "Dölj diskar som inte listas"
+							},
+							"mountpoints": {
+								"label": "Diskar",
+								"keyLabel": "Monteringspunkt",
+								"item": {
+									"fields": {
+										"name": {
+											"label": "Namn"
+										},
+										"hide": {
+											"label": "Dölj"
+										}
+									}
+								}
+							},
+							"name": {
+								"label": "Namn"
+							},
+							"hide-swap": {
+								"label": "Dölj växlingsutrymme"
+							},
+							"type": {
+								"label": "Typ",
+								"options": {
+									"local": {
+										"label": "Denna server"
+									},
+									"remote": {
+										"label": "Fjärrserver (Glance-agent)"
+									}
+								}
+							},
+							"url": {
+								"label": "Agent-URL",
+								"help": "Endast fjärrservrar."
+							},
+							"token": {
+								"label": "Agenttoken",
+								"help": "Endast fjärrservrar. Använd helst ${YOUR_VAR} så att värdet inte hamnar i glance.yml."
+							},
+							"timeout": {
+								"label": "Tidsgräns",
+								"help": "Endast fjärrservrar."
+							}
+						}
+					}
+				}
+			}
+		},
+		"to-do": {
+			"name": "Att göra",
+			"description": "En uppgiftslista som lagras i webbläsaren.",
+			"fields": {
+				"id": {
+					"label": "List-ID",
+					"help": "Listor med samma ID delar sina poster."
+				}
+			}
+		}
+	}
+}
